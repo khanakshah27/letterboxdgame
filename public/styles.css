@@ -1,12 +1,13 @@
 :root {
-  --bg: #14181c;
-  --panel: #2c3440;
-  --line: #456;
-  --text: #9ab;
+  --bg: #15111f;
+  --panel: #2a2340;
+  --line: #55477a;
+  --text: #b3a8cc;
   --bright: #fff;
-  --green: #00e054;
-  --orange: #ff8000;
-  --blue: #40bcf4;
+  --accent: #ff5fa2;
+  --accent-2: #8b6cff;
+  --warm: #ffc857;
+  --gradient: linear-gradient(90deg, var(--accent), var(--accent-2));
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
