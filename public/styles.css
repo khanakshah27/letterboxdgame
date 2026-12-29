@@ -77,3 +77,22 @@ nav {
   letter-spacing: 0.08em;
 }
 #score { color: var(--green); }
+.card {
+  padding: 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-align: left;
+}
+.meta { display: flex; justify-content: space-between; font-size: 0.85rem; }
+#stars { color: var(--green); letter-spacing: 0.1em; }
+blockquote {
+  margin: 1rem 0 0;
+  color: var(--bright);
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#hint { margin-bottom: 0; color: var(--orange); font-weight: bold; }
