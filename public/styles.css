@@ -109,3 +109,13 @@ blockquote {
 }
 .actions { display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.75rem; }
 #feedback { min-height: 1.4em; color: var(--orange); }
+#result, #summary {
+  padding: 1.25rem;
+  border-top: 3px solid var(--green);
+  background: var(--panel);
+  border-radius: 8px;
+}
+h2 { margin-top: 0; color: var(--bright); }
+a { display: block; margin-bottom: 1rem; color: var(--blue); }
+#breakdown { font-size: 1.5rem; letter-spacing: 0.2em; }
+footer { margin-top: 2.5rem; font-size: 0.75rem; }
