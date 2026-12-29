@@ -1,5 +1,5 @@
 {
-  "name": "reel-clue",
+  "name": "boxdletter",
   "version": "1.0.0",
   "description": "Guess the movie from a Letterboxd review",
   "private": true,
