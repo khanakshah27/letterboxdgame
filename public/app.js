@@ -121,3 +121,12 @@ async function run(action) {
     busy = false;
   }
 }
+$('guess-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  run(async () => {
+    const { correct, answer } = await call('/api/guess', { id: current.id, guess: $('guess').value });
+    if (correct) return finish(hinted ? POINTS.hinted : POINTS.clean, answer);
+    $('feedback').textContent = 'Not that one. Try again.';
+    $('guess').select();
+  });
+});
