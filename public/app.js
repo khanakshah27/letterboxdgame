@@ -45,3 +45,19 @@ function setPlaying(playing) {
   document.querySelector('.actions').hidden = !playing;
   $('result').hidden = playing;
 }
+function showQuestion(question) {
+  current = question;
+  hinted = false;
+  $('summary').hidden = true;
+  document.querySelector('.card').hidden = false;
+  $('review').textContent = question.text;
+  $('author').textContent = `Review by ${question.author}`;
+  $('stars').textContent = stars(question.rating);
+  $('hint').hidden = true;
+  $('hint-btn').disabled = false;
+  $('feedback').textContent = '';
+  $('guess').value = '';
+  setPlaying(true);
+  showStatus();
+  $('guess').focus();
+}
