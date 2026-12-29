@@ -22,7 +22,11 @@ async function readBody(req) {
   return raw ? JSON.parse(raw) : {};
 }
 
-const question = ({ id, text, author, rating }) => ({ id, text, author, rating });
+// a saved daily round may be older than the pool entry, so prefer the pool's copy
+const question = (round) => {
+  const { id, text, author, rating, liked, watched, rewatch } = pool.get(round.id) ?? round;
+  return { id, text, author, rating, liked, watched, rewatch };
+};
 const answer = ({ title, year, link, author }) => ({ title, year, link, author });
 
 // daily rounds are saved to disk, so look there too
