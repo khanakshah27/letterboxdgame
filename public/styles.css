@@ -20,3 +20,21 @@ body {
   text-align: center;
 }
 header, nav, main, footer { max-width: 640px; margin-inline: auto; }
+h1 {
+  margin: 0;
+  color: var(--bright);
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}
+.dots i {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-right: -6px;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+}
+.dots i:nth-child(1) { background: var(--orange); }
+.dots i:nth-child(2) { background: var(--green); }
+.dots i:nth-child(3) { background: var(--blue); }
+.tagline { margin-top: 0.25rem; }
