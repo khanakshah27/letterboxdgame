@@ -19,7 +19,7 @@ test('parseFeed skips spoilers, diary entries and tiny reviews', () => {
   const xml =
     item('letterboxd-review-2', `This review may contain spoilers. ${long}`) +
     item('letterboxd-watch-3', long) +
-    item('letterboxd-review-4', 'good');
+    item('letterboxd-review-4', 'good one');
   assert.deepStrictEqual(parseFeed(xml), []);
 });
 
