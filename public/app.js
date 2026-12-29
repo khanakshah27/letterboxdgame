@@ -1,5 +1,6 @@
 const $ = (id) => document.getElementById(id);
-const POINTS = { clean: 10, hinted: 8, gaveUp: 0 };
+// indexed by the number of hints used
+const POINTS = { solved: [10, 8, 5], gaveUp: 0 };
 const MAX_GUESSES = 3;
 async function call(route, body) {
   const options = body && {
@@ -23,7 +24,7 @@ function recall(key, fallback) {
 }
 let mode = 'daily';
 let current = null;
-let hinted = false;
+let hints = 0;
 let wrong = 0;
 let busy = false;
 let day = null; // { date, rounds, scores }
@@ -39,7 +40,7 @@ function watchedLabel({ watched, rewatch }) {
 
 // without this, reloading the page would give three fresh guesses
 function saveTurn() {
-  if (mode === 'daily') remember(`turn:${day.date}`, { id: current.id, wrong, hinted });
+  if (mode === 'daily') remember(`turn:${day.date}`, { id: current.id, wrong, hinted: hints });
 }
 
 function guessesLeft() {
@@ -70,7 +71,20 @@ function stars(rating) {
   if (!rating) return '';
   return '★'.repeat(Math.floor(rating)) + (rating % 1 ? '½' : '');
 }
+// finished days only; a half-played day does not count yet
+function history() {
+  const days = {};
+  for (const key of Object.keys(localStorage)) {
+    const date = key.match(/^boxdletter:daily:(\d{4}-\d{2}-\d{2})$/)?.[1];
+    const scores = date && recall(`daily:${date}`, []);
+    if (date && scores.length >= day.rounds.length) days[date] = scores;
+  }
+  return days;
+}
 function showStatus() {
+  const { streak } = summarise(history(), day.date);
+  $('streak').textContent = streak ? `🔥 ${streak}` : '';
+  $('streak').title = `${streak}-day streak`;
   if (mode === 'daily') {
     const done = day.scores.length;
     $('progress').textContent = `Movie ${Math.min(done + 1, day.rounds.length)} of ${day.rounds.length}`;
@@ -91,7 +105,7 @@ function showQuestion(question) {
   const turn = mode === 'daily' ? recall(`turn:${day.date}`, null) : null;
   const resumed = turn?.id === question.id;
   wrong = resumed ? turn.wrong : 0;
-  hinted = false;
+  hints = 0;
   $('summary').hidden = true;
   document.querySelector('.card').hidden = false;
   $('review').textContent = question.text;
@@ -101,14 +115,18 @@ function showQuestion(question) {
   $('watched').textContent = watchedLabel(question);
   $('watched').hidden = !question.watched;
   $('hint').hidden = true;
-  $('hint-btn').disabled = false;
+  $('hint-poster').hidden = true;
+  $('hint-poster').removeAttribute('src');
+  showHintButton();
+  closeSuggestions($('guess'));
   $('feedback').textContent = guessesLeft();
   $('guess').value = '';
   setPlaying(true);
   showStatus();
-  if (resumed && turn.hinted) {
-    hinted = true; // set now so a quick guess still scores as hinted
-    showHint().catch((err) => { $('feedback').textContent = err.message; });
+  const used = resumed ? Number(turn.hinted) : 0;
+  if (used) {
+    hints = used; // set now so a quick guess still scores as hinted
+    showHints(used).catch((err) => { $('feedback').textContent = err.message; });
   }
   $('guess').focus();
 }
@@ -139,13 +157,16 @@ function finish(points, answer) {
 }
 function showSummary() {
   const total = day.scores.reduce((a, b) => a + b, 0);
-  const marks = { [POINTS.clean]: '🟩', [POINTS.hinted]: '🟧', [POINTS.gaveUp]: '⬛' };
+  const marks = { 10: '🟩', 8: '🟧', 5: '🟨', [POINTS.gaveUp]: '⬛' };
   document.querySelector('.card').hidden = true;
   setPlaying(false);
   $('result').hidden = true;
   $('summary').hidden = false;
-  $('feedback').textContent = 'Come back tomorrow for a new set.';
-  $('total').textContent = `${total} / ${day.rounds.length * POINTS.clean}`;
+  $('feedback').textContent = '';
+  $('total').textContent = `${total} / ${day.rounds.length * POINTS.solved[0]}`;
+  const stats = summarise(history(), day.date);
+  for (const name of ['played', 'streak', 'best', 'average']) $(`stat-${name}`).textContent = stats[name];
+  startCountdown();
   $('breakdown').textContent = day.scores.map((s) => marks[s]).join('');
   $('progress').textContent = day.date;
 }
@@ -158,11 +179,15 @@ async function next() {
 }
 async function start(newMode) {
   mode = newMode;
+  $('solo').hidden = false;
+  $('room').hidden = true;
+  $('tab-room').classList.remove('active');
   $('tab-daily').classList.toggle('active', mode === 'daily');
   $('tab-unlimited').classList.toggle('active', mode === 'unlimited');
+  closeSuggestions($('guess'));
   if (mode === 'daily') {
     const data = await loadDaily();
-    day = { ...data, scores: recall(`daily:${data.date}`, []) };
+    day = { ...data, deadline: Date.now() + data.nextIn, scores: recall(`daily:${data.date}`, []) };
   }
   await next();
 }
@@ -184,7 +209,7 @@ $('guess-form').addEventListener('submit', (event) => {
     if (!guess) return;
     if (wrong < MAX_GUESSES) {
       const { correct, answer } = await call('/api/guess', { id: current.id, guess });
-      if (correct) return finish(hinted ? POINTS.hinted : POINTS.clean, answer);
+      if (correct) return finish(POINTS.solved[hints], answer);
       wrong += 1;
       saveTurn();
     }
@@ -193,16 +218,30 @@ $('guess-form').addEventListener('submit', (event) => {
     $('guess').select();
   });
 });
-async function showHint() {
-  const { year } = await call('/api/hint', { id: current.id });
-  hinted = true;
+function showHintButton() {
+  $('hint-btn').textContent = hints ? 'Show blurred poster (5 pts)' : 'Show year (8 pts)';
+  $('hint-btn').disabled = hints >= 2;
+}
+
+async function showHints(level) {
+  const id = current.id;
+  const { year } = await call('/api/hint', { id });
+  const { poster } = level > 1 ? await call('/api/hint', { id, level: 2 }) : {};
+  if (current.id !== id) return; // the player has moved on
+  hints = level;
   saveTurn();
   $('hint').textContent = `Released in ${year}`;
   $('hint').hidden = false;
-  $('hint-btn').disabled = true;
+  if (poster) {
+    $('hint-poster').src = poster;
+    $('hint-poster').hidden = false;
+  } else if (level > 1) {
+    $('hint').textContent += ' · no poster for this one';
+  }
+  showHintButton();
 }
 
-$('hint-btn').addEventListener('click', () => run(showHint));
+$('hint-btn').addEventListener('click', () => run(() => showHints(hints + 1)));
 async function giveUp(message) {
   const { answer } = await call('/api/giveup', { id: current.id });
   finish(POINTS.gaveUp, answer);
@@ -210,11 +249,47 @@ async function giveUp(message) {
 }
 
 $('giveup-btn').addEventListener('click', () => run(() => giveUp()));
+function shareText() {
+  const { streak } = summarise(history(), day.date);
+  return [
+    `Boxdletter ${day.date}`,
+    `${$('breakdown').textContent} ${$('total').textContent}`,
+    streak > 1 ? `🔥 ${streak}-day streak` : null,
+    location.origin,
+  ].filter(Boolean).join('\n');
+}
+
 $('share-btn').addEventListener('click', () => run(async () => {
-  await navigator.clipboard.writeText(`Boxdletter ${day.date}\n${$('breakdown').textContent} ${$('total').textContent}`);
+  const text = shareText();
+  // the share sheet is handy on phones, the clipboard everywhere else
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    try {
+      await navigator.share({ text });
+    } catch (err) {
+      if (err.name !== 'AbortError') throw err;
+    }
+    return;
+  }
+  await navigator.clipboard.writeText(text);
   $('feedback').textContent = 'Copied!';
 }));
+
+let ticking;
+function startCountdown() {
+  const tick = () => {
+    const left = Math.max(0, Math.floor((day.deadline - Date.now()) / 1000));
+    const pad = (n) => String(n).padStart(2, '0');
+    $('countdown').textContent = left
+      ? `Next set in ${pad(Math.floor(left / 3600))}:${pad(Math.floor(left / 60) % 60)}:${pad(left % 60)}`
+      : 'A new set is ready. Reload to play.';
+  };
+  clearInterval(ticking);
+  ticking = setInterval(tick, 1000);
+  tick();
+}
 $('next-btn').addEventListener('click', () => run(next));
 $('tab-daily').addEventListener('click', () => run(() => start('daily')));
 $('tab-unlimited').addEventListener('click', () => run(() => start('unlimited')));
-run(() => start('daily'));
+setUpSuggestions($('guess'));
+// an invite link opens the room instead
+if (!new URLSearchParams(location.search).has('room')) run(() => start('daily'));

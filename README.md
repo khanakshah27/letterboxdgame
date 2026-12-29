@@ -17,11 +17,19 @@ npm test
 | --- | --- |
 | Guessed from the review alone | 10 |
 | Guessed after the year hint | 8 |
+| Guessed after the blurred poster | 5 |
 | Gave up | 0 |
 
 You get three guesses per film. A third wrong one gives up for you.
 
 **Daily** gives five films, the same all day. **Unlimited** keeps going.
+
+## Rooms
+
+A host creates a room and shares its 5-character code or invite link. Any number
+of players can join and add as many movies as they like with their own clues. You
+sit out the round for your own movie. Rooms are kept in memory, so restarting the
+server ends them, and the app must run as a single instance.
 
 ## Where reviews come from
 
@@ -44,3 +52,5 @@ Free services sleep when idle, so the first visit afterwards is slow.
 
 Short, jokey reviews are preferred (see `lib/wit.js`). Longer ones only appear
 when there are not enough of those.
+
+Film titles for autocomplete (`public/films.json`) come from Wikidata (CC0).

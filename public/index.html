@@ -3,7 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Boxdletter</title>
+  <title>Boxdletter: guess the movie from a Letterboxd review</title>
+  <meta name="description" content="A free daily movie game. Read a real Letterboxd review and name the film. Five new films every day, no sign-up.">
+  <meta property="og:title" content="Boxdletter">
+  <meta property="og:description" content="Read the review. Name the film. Five new films every day.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#020517">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,9 +27,11 @@
   <nav>
     <button id="tab-daily" class="tab active" type="button">Daily</button>
     <button id="tab-unlimited" class="tab" type="button">Unlimited</button>
+    <button id="tab-room" class="tab" type="button">Rooms</button>
   </nav>
   <main>
-    <div class="status"><span id="progress"></span><span id="score"></span></div>
+    <div id="solo">
+    <div class="status"><span id="progress"></span><span id="streak"></span><span id="score"></span></div>
     <article class="card">
       <div class="meta">
         <span id="author"></span>
@@ -32,9 +40,13 @@
       <p id="watched" hidden></p>
       <blockquote id="review">Loading…</blockquote>
       <p id="hint" hidden></p>
+      <div class="blur"><img id="hint-poster" alt="Blurred poster hint" referrerpolicy="no-referrer" hidden></div>
     </article>
     <form id="guess-form" autocomplete="off">
-      <input id="guess" type="text" placeholder="Which movie is this?" aria-label="Your guess" required>
+      <div class="combo">
+        <input id="guess" type="text" placeholder="Which movie is this?" aria-label="Your guess" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list" required>
+        <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+      </div>
       <button class="primary" type="submit">Guess</button>
     </form>
     <div class="actions">
@@ -51,10 +63,104 @@
     <section id="summary" hidden>
       <h2 id="total"></h2>
       <p id="breakdown"></p>
-      <button id="share-btn" class="primary" type="button">Copy result</button>
+      <dl class="stats">
+        <div><dt>Played</dt><dd id="stat-played"></dd></div>
+        <div><dt>Streak</dt><dd id="stat-streak"></dd></div>
+        <div><dt>Best</dt><dd id="stat-best"></dd></div>
+        <div><dt>Average</dt><dd id="stat-average"></dd></div>
+      </dl>
+      <p id="countdown"></p>
+      <button id="share-btn" class="primary" type="button">Share result</button>
     </section>
+    </div>
+
+    <div id="room" hidden>
+      <div id="room-entry" class="card">
+        <label for="room-name">Your name</label>
+        <input id="room-name" type="text" maxlength="20" autocomplete="nickname">
+        <button id="room-create" class="primary" type="button">Create a room</button>
+        <form id="room-join-form" class="row" autocomplete="off">
+          <input id="room-code" type="text" maxlength="5" placeholder="Room code" aria-label="Room code">
+          <button type="submit">Join</button>
+        </form>
+      </div>
+
+      <div id="room-inside" hidden>
+        <p class="room-head">Room <strong id="room-code-shown"></strong></p>
+        <div class="actions">
+          <button id="room-invite" type="button">Copy invite link</button>
+          <button id="room-leave" type="button">Leave</button>
+        </div>
+        <ul id="room-players" class="list" aria-label="Players"></ul>
+
+        <div id="room-lobby">
+          <form id="room-add-form" class="card" autocomplete="off">
+            <h2>Add your own movie</h2>
+            <div class="combo">
+              <input id="room-movie" type="text" maxlength="100" placeholder="Movie title" aria-label="Movie title" role="combobox" aria-expanded="false" aria-controls="room-movie-list" aria-autocomplete="list" required>
+              <ul id="room-movie-list" class="suggestions" role="listbox" hidden></ul>
+            </div>
+            <input id="room-movie-year" type="number" min="1880" max="2100" placeholder="Year (optional, used as the hint)" aria-label="Release year">
+            <textarea id="room-clue" maxlength="400" rows="3" placeholder="Write a review or clue without giving it away" aria-label="Clue" required></textarea>
+            <button type="submit">Add movie</button>
+          </form>
+          <p id="room-count"></p>
+          <ul id="room-mine" class="list" aria-label="Your movies"></ul>
+          <div id="room-host-controls">
+            <label for="room-random">Random Letterboxd reviews to mix in</label>
+            <input id="room-random" type="number" min="0" step="1" value="5" inputmode="numeric">
+            <button id="room-start" class="primary" type="button">Start game</button>
+          </div>
+          <p id="room-waiting">Waiting for the host to start…</p>
+        </div>
+
+        <div id="room-game" hidden>
+          <div class="status"><span id="room-progress"></span><span id="room-timer"></span></div>
+          <article class="card">
+            <div class="meta"><span id="room-author"></span></div>
+            <blockquote id="room-text"></blockquote>
+            <p id="room-year" class="year"></p>
+          </article>
+          <form id="room-guess-form" class="row" autocomplete="off">
+            <div class="combo">
+              <input id="room-guess" type="text" placeholder="Which movie is this?" aria-label="Your guess" role="combobox" aria-expanded="false" aria-controls="room-guess-list" aria-autocomplete="list" required>
+              <ul id="room-guess-list" class="suggestions" role="listbox" hidden></ul>
+            </div>
+            <button class="primary" type="submit">Guess</button>
+          </form>
+          <div id="room-guess-actions" class="actions">
+            <button id="room-hint" type="button">Show year (8 pts)</button>
+            <button id="room-pass" type="button">Give up</button>
+          </div>
+          <p id="room-status"></p>
+          <div id="room-answer" class="panel">
+            <img id="room-poster" class="poster" alt="" referrerpolicy="no-referrer">
+            <h2 id="room-title"></h2>
+            <a id="room-link" target="_blank" rel="noopener">Read it on Letterboxd</a>
+          </div>
+          <button id="room-next" type="button"></button>
+        </div>
+
+        <div id="room-over" class="panel" hidden>
+          <h2 id="room-winner"></h2>
+          <button id="room-again" class="primary" type="button">Play again</button>
+        </div>
+      </div>
+      <p id="room-feedback" role="status"></p>
+    </div>
+
+    <details>
+      <summary>How to play</summary>
+      <p>Each card is a real Letterboxd review with the film's title hidden. Name the film in three guesses.</p>
+      <p>🟩 10 points from the review alone · 🟧 8 with the year · 🟨 5 with the blurred poster · ⬛ 0 if you give up</p>
+      <p>Daily gives everyone the same five films. Unlimited keeps going. Your streak and stats stay in this browser.</p>
+      <p>Rooms: create one, share the code, and add your own movies with your own clues. Each round lasts 90 seconds, and you sit out your own movie.</p>
+    </details>
   </main>
   <footer>Reviews belong to their authors. Not affiliated with Letterboxd.</footer>
+  <script src="stats.js"></script>
+  <script src="suggest.js"></script>
   <script src="app.js"></script>
+  <script src="rooms.js"></script>
 </body>
 </html>

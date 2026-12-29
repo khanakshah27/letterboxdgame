@@ -41,7 +41,7 @@ button {
 button:hover:not(:disabled) { filter: brightness(1.2); }
 button:disabled { opacity: 0.5; cursor: default; }
 button.primary { background: var(--green); color: var(--bg); }
-button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 nav {
   display: flex;
   justify-content: center;
@@ -87,9 +87,10 @@ blockquote {
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
-#hint { margin-bottom: 0; color: var(--orange); font-weight: bold; }
-#guess-form { display: flex; gap: 0.5rem; margin-top: 1rem; }
-#guess {
+#hint, .year { margin-bottom: 0; color: var(--orange); font-weight: bold; }
+#guess-form, .row { display: flex; gap: 0.5rem; margin-top: 1rem; }
+input, select, textarea {
+  width: 100%;
   flex: 1;
   min-width: 0;
   padding: 0.65rem 0.9rem;
@@ -100,15 +101,15 @@ blockquote {
   font: inherit;
 }
 .actions { display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.75rem; }
-#feedback { min-height: 1.4em; color: var(--orange); }
-#result, #summary {
+#feedback, #room-feedback, #room-status { min-height: 1.4em; color: var(--orange); }
+#result, #summary, .panel {
   padding: 1.25rem;
   border-top: 3px solid var(--green);
   background: var(--panel);
   border-radius: 8px;
 }
 h2 { margin-top: 0; color: var(--bright); }
-#poster {
+#poster, .poster {
   display: block;
   width: 180px;
   aspect-ratio: 2 / 3;
@@ -125,3 +126,40 @@ footer { margin-top: 2.5rem; font-size: 0.75rem; }
   .card { padding: 1rem; }
   .actions { flex-direction: column; }
 }
+.combo { position: relative; flex: 1; min-width: 0; display: flex; }
+.suggestions {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.suggestions li { padding: 0.6rem 0.9rem; color: var(--bright); cursor: pointer; }
+.suggestions li:hover, .suggestions li[aria-selected="true"] { background: var(--line); }
+.blur { width: 120px; margin: 0 auto; overflow: hidden; border-radius: 6px; }
+#hint-poster { display: block; width: 100%; margin-top: 0.75rem; filter: blur(12px); pointer-events: none; }
+.stats { display: flex; justify-content: center; gap: 1.5rem; }
+.stats div { display: flex; flex-direction: column-reverse; }
+.stats dt { font-size: 0.75rem; text-transform: uppercase; }
+.stats dd { margin: 0; color: var(--bright); font-size: 1.5rem; font-weight: bold; }
+details { margin-top: 1.5rem; text-align: left; font-size: 0.9rem; }
+summary { cursor: pointer; text-align: center; }
+#room-entry, #room-add-form { display: flex; flex-direction: column; gap: 0.6rem; }
+#room-entry .row { margin: 0; }
+#room-code { text-transform: uppercase; }
+#room-add-form h2 { margin: 0; font-size: 1.1rem; }
+#room-add-form .combo, #room-add-form input, #room-add-form textarea { flex: none; }
+textarea { resize: vertical; }
+.room-head strong { color: var(--green); font-size: 1.8rem; letter-spacing: 0.2em; }
+.list { padding: 0; list-style: none; text-align: left; }
+.list li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.4rem 0; border-bottom: 1px solid var(--line); color: var(--bright); }
+#room-host-controls { display: flex; flex-direction: column; gap: 0.5rem; }
+#room-host-controls input { flex: none; }
+#room-next { margin-top: 0.75rem; }
