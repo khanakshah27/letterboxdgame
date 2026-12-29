@@ -93,3 +93,10 @@ function showSummary() {
   $('breakdown').textContent = day.scores.map((s) => marks[s]).join('');
   $('progress').textContent = day.date;
 }
+async function next() {
+  if (mode === 'daily') {
+    if (day.scores.length >= day.rounds.length) return showSummary();
+    return showQuestion(day.rounds[day.scores.length]);
+  }
+  showQuestion(await call('/api/random', { seen: endless.seen }));
+}
