@@ -27,17 +27,12 @@ h1 {
   font-size: 2rem;
   letter-spacing: -0.03em;
 }
-.dots i {
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  margin-right: -6px;
-  border-radius: 50%;
-  mix-blend-mode: screen;
+.logo {
+  background: var(--gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }
-.dots i:nth-child(1) { background: var(--accent-2); }
-.dots i:nth-child(2) { background: var(--accent); }
-.dots i:nth-child(3) { background: var(--warm); }
 .tagline { margin-top: 0.25rem; }
 button {
   padding: 0.65rem 1.1rem;
