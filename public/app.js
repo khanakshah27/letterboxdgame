@@ -37,6 +37,16 @@ function watchedLabel({ watched, rewatch }) {
   return `${rewatch ? 'Rewatched' : 'Watched'} on ${date}`;
 }
 
+// without this, reloading the page would give three fresh guesses
+function saveTurn() {
+  if (mode === 'daily') remember(`turn:${day.date}`, { id: current.id, wrong, hinted });
+}
+
+function guessesLeft() {
+  const left = MAX_GUESSES - wrong;
+  return `${left} ${left === 1 ? 'guess' : 'guesses'} left`;
+}
+
 function stars(rating) {
   if (!rating) return '';
   return '★'.repeat(Math.floor(rating)) + (rating % 1 ? '½' : '');
