@@ -79,3 +79,6 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+server.listen(PORT, () => console.log(`Reel Clue on http://localhost:${PORT}`));
+pool.refresh().catch(console.error);
+setInterval(() => pool.refresh().catch(console.error), 6 * 60 * 60 * 1000);
