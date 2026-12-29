@@ -1,5 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const POINTS = { clean: 10, hinted: 8, gaveUp: 0 };
+const MAX_GUESSES = 3;
 async function call(route, body) {
   const options = body && {
     method: 'POST',
