@@ -55,3 +55,16 @@ async function api(req, res, route) {
   return json(res, 404, { error: 'Not found' });
 }
 
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' };
+
+function serveFile(res, route) {
+  const file = path.join(PUBLIC, route === '/' ? 'index.html' : route);
+  const type = TYPES[path.extname(file)];
+  if (!file.startsWith(PUBLIC + path.sep) || !type) return json(res, 404, { error: 'Not found' });
+  fs.readFile(file, (err, data) => {
+    if (err) return json(res, 404, { error: 'Not found' });
+    res.writeHead(200, { 'Content-Type': `${type}; charset=utf-8` });
+    res.end(data);
+  });
+}
+
