@@ -40,3 +40,8 @@ function showStatus() {
     $('score').textContent = `${endless.score} pts`;
   }
 }
+function setPlaying(playing) {
+  $('guess-form').hidden = !playing;
+  document.querySelector('.actions').hidden = !playing;
+  $('result').hidden = playing;
+}
