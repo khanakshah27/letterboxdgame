@@ -82,10 +82,11 @@ function showQuestion(question) {
   $('watched').hidden = !question.watched;
   $('hint').hidden = true;
   $('hint-btn').disabled = false;
-  $('feedback').textContent = '';
+  $('feedback').textContent = guessesLeft();
   $('guess').value = '';
   setPlaying(true);
   showStatus();
+  if (resumed && turn.hinted) run.later = () => $('hint-btn').click();
   $('guess').focus();
 }
 function finish(points, answer) {
