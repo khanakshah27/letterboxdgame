@@ -29,6 +29,7 @@ const answer = ({ title, year, link, author }) => ({ title, year, link, author }
 const findReview = (id) => pool.get(id) ?? daily(pool.all()).rounds.find((r) => r.id === id);
 
 async function api(req, res, route) {
+  await ready;
   if (req.method === 'GET' && route === '/api/daily') {
     const { date, rounds } = daily(pool.all());
     if (!rounds.length) return json(res, 503, { error: 'Still loading reviews, try again shortly.' });
