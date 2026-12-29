@@ -19,6 +19,8 @@ npm test
 | Guessed after the year hint | 8 |
 | Gave up | 0 |
 
+You get three guesses per film. A third wrong one gives up for you.
+
 **Daily** gives five films, the same all day. **Unlimited** keeps going.
 
 ## Where reviews come from
