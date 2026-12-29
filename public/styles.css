@@ -34,9 +34,9 @@ h1 {
   border-radius: 50%;
   mix-blend-mode: screen;
 }
-.dots i:nth-child(1) { background: var(--orange); }
+.dots i:nth-child(1) { background: var(--blue); }
 .dots i:nth-child(2) { background: var(--green); }
-.dots i:nth-child(3) { background: var(--blue); }
+.dots i:nth-child(3) { background: var(--orange); }
 .tagline { margin-top: 0.25rem; }
 button {
   padding: 0.65rem 1.1rem;
