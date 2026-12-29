@@ -1,0 +1,10 @@
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const pool = require('./lib/pool');
+const { daily } = require('./lib/daily');
+const { isMatch } = require('./lib/text');
+
+const PORT = Number(process.env.PORT) || 3000;
+const PUBLIC = path.join(__dirname, 'public');
+
