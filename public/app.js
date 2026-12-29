@@ -130,3 +130,10 @@ $('guess-form').addEventListener('submit', (event) => {
     $('guess').select();
   });
 });
+$('hint-btn').addEventListener('click', () => run(async () => {
+  const { year } = await call('/api/hint', { id: current.id });
+  hinted = true;
+  $('hint').textContent = `Released in ${year}`;
+  $('hint').hidden = false;
+  $('hint-btn').disabled = true;
+}));
