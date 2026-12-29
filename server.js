@@ -28,3 +28,18 @@ const answer = ({ title, year, link, author }) => ({ title, year, link, author }
 // daily rounds are saved to disk, so look there too
 const findReview = (id) => pool.get(id) ?? daily(pool.all()).rounds.find((r) => r.id === id);
 
+async function api(req, res, route) {
+  if (req.method === 'GET' && route === '/api/daily') {
+    const { date, rounds } = daily(pool.all());
+    if (!rounds.length) return json(res, 503, { error: 'Still loading reviews, try again shortly.' });
+    return json(res, 200, { date, rounds: rounds.map(question) });
+  }
+  if (req.method !== 'POST') return json(res, 404, { error: 'Not found' });
+
+  const body = await readBody(req);
+  if (route === '/api/random') {
+    const review = pool.random(Array.isArray(body.seen) ? body.seen : []);
+    if (!review) return json(res, 503, { error: 'Still loading reviews, try again shortly.' });
+    return json(res, 200, question(review));
+  }
+
