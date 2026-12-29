@@ -43,3 +43,15 @@ async function api(req, res, route) {
     return json(res, 200, question(review));
   }
 
+  const review = findReview(body.id);
+  if (!review) return json(res, 404, { error: 'Unknown review' });
+
+  if (route === '/api/guess') {
+    const correct = isMatch(String(body.guess ?? '').slice(0, 200), review.title);
+    return json(res, 200, correct ? { correct, answer: answer(review) } : { correct });
+  }
+  if (route === '/api/hint') return json(res, 200, { year: review.year });
+  if (route === '/api/giveup') return json(res, 200, { answer: answer(review) });
+  return json(res, 404, { error: 'Not found' });
+}
+
