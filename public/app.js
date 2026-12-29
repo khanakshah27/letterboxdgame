@@ -100,3 +100,13 @@ async function next() {
   }
   showQuestion(await call('/api/random', { seen: endless.seen }));
 }
+async function start(newMode) {
+  mode = newMode;
+  $('tab-daily').classList.toggle('active', mode === 'daily');
+  $('tab-unlimited').classList.toggle('active', mode === 'unlimited');
+  if (mode === 'daily') {
+    const data = await call('/api/daily');
+    day = { ...data, scores: recall(`daily:${data.date}`, []) };
+  }
+  await next();
+}
