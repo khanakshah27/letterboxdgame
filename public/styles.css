@@ -8,3 +8,5 @@
   --orange: #ff8000;
   --blue: #40bcf4;
 }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
