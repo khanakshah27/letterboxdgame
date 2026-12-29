@@ -26,3 +26,7 @@ let hinted = false;
 let busy = false;
 let day = null; // { date, rounds, scores }
 let endless = recall('unlimited', { score: 0, played: 0, seen: [] });
+function stars(rating) {
+  if (!rating) return '';
+  return '★'.repeat(Math.floor(rating)) + (rating % 1 ? '½' : '');
+}
