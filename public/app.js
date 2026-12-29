@@ -165,13 +165,16 @@ $('guess-form').addEventListener('submit', (event) => {
     $('guess').select();
   });
 });
-$('hint-btn').addEventListener('click', () => run(async () => {
+async function showHint() {
   const { year } = await call('/api/hint', { id: current.id });
   hinted = true;
+  saveTurn();
   $('hint').textContent = `Released in ${year}`;
   $('hint').hidden = false;
   $('hint-btn').disabled = true;
-}));
+}
+
+$('hint-btn').addEventListener('click', () => run(showHint));
 async function giveUp(message) {
   const { answer } = await call('/api/giveup', { id: current.id });
   finish(POINTS.gaveUp, answer);
