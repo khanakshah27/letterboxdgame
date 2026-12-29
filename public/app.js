@@ -11,11 +11,11 @@ async function call(route, body) {
   if (!res.ok) throw new Error(data.error);
   return data;
 }
-const remember = (key, value) => localStorage.setItem(`reelclue:${key}`, JSON.stringify(value));
+const remember = (key, value) => localStorage.setItem(`boxdletter:${key}`, JSON.stringify(value));
 
 function recall(key, fallback) {
   try {
-    return JSON.parse(localStorage.getItem(`reelclue:${key}`)) ?? fallback;
+    return JSON.parse(localStorage.getItem(`boxdletter:${key}`)) ?? fallback;
   } catch {
     return fallback;
   }
@@ -154,7 +154,7 @@ $('giveup-btn').addEventListener('click', () => run(async () => {
   finish(POINTS.gaveUp, answer);
 }));
 $('share-btn').addEventListener('click', () => run(async () => {
-  await navigator.clipboard.writeText(`Reel Clue ${day.date}\n${$('breakdown').textContent} ${$('total').textContent}`);
+  await navigator.clipboard.writeText(`Boxdletter ${day.date}\n${$('breakdown').textContent} ${$('total').textContent}`);
   $('feedback').textContent = 'Copied!';
 }));
 $('next-btn').addEventListener('click', () => run(next));
