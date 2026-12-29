@@ -145,3 +145,7 @@ $('share-btn').addEventListener('click', () => run(async () => {
   await navigator.clipboard.writeText(`Reel Clue ${day.date}\n${$('breakdown').textContent} ${$('total').textContent}`);
   $('feedback').textContent = 'Copied!';
 }));
+$('next-btn').addEventListener('click', () => run(next));
+$('tab-daily').addEventListener('click', () => run(() => start('daily')));
+$('tab-unlimited').addEventListener('click', () => run(() => start('unlimited')));
+run(() => start('daily'));
