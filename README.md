@@ -20,3 +20,10 @@ npm test
 | Gave up | 0 |
 
 **Daily** gives five films, the same all day. **Unlimited** keeps going.
+
+## Where reviews come from
+
+The server reads the public RSS feeds of the members listed in `reviewers.json`
+and saves what it sees in `data/`, so the pool grows over time. Each feed only
+holds recent activity. Spoiler-flagged reviews are skipped and titles are blanked.
+Reviews belong to their authors. This project is not affiliated with Letterboxd.
