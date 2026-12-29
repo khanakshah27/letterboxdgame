@@ -52,3 +52,19 @@ button:hover:not(:disabled) { filter: brightness(1.2); }
 button:disabled { opacity: 0.5; cursor: default; }
 button.primary { background: var(--green); color: var(--bg); }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.tab {
+  background: none;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+}
+.tab.active { color: var(--bright); border-bottom-color: var(--green); }
