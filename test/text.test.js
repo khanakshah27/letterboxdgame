@@ -30,3 +30,10 @@ test('decodeEntities handles named and numeric forms', () => {
   const { decodeEntities } = require('../lib/text');
   assert.strictEqual(decodeEntities('A &amp; B &#x41; &#66; &bogus;'), 'A & B A B &bogus;');
 });
+
+test('excerpt cuts long text at a sentence', () => {
+  const { excerpt } = require('../lib/text');
+  const out = excerpt('One sentence here. '.repeat(50), 100);
+  assert.ok(out.length <= 102);
+  assert.ok(out.endsWith('. …'));
+});
