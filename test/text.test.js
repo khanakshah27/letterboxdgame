@@ -25,3 +25,8 @@ test('isMatch rejects the wrong sequel', () => {
   assert.ok(!isMatch('Toy Story 4', 'Toy Story 5'));
   assert.ok(!isMatch('', 'Heat'));
 });
+
+test('decodeEntities handles named and numeric forms', () => {
+  const { decodeEntities } = require('../lib/text');
+  assert.strictEqual(decodeEntities('A &amp; B &#x41; &#66; &bogus;'), 'A & B A B &bogus;');
+});
