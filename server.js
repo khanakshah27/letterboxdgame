@@ -13,3 +13,12 @@ function json(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
+async function readBody(req) {
+  let raw = '';
+  for await (const chunk of req) {
+    raw += chunk;
+    if (raw.length > 100000) throw new Error('Body too large');
+  }
+  return raw ? JSON.parse(raw) : {};
+}
+
