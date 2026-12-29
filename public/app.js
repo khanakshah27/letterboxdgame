@@ -24,6 +24,7 @@ function recall(key, fallback) {
 let mode = 'daily';
 let current = null;
 let hinted = false;
+let wrong = 0;
 let busy = false;
 let day = null; // { date, rounds, scores }
 let endless = recall('unlimited', { score: 0, played: 0, seen: [] });
