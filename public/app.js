@@ -47,6 +47,25 @@ function guessesLeft() {
   return `${left} ${left === 1 ? 'guess' : 'guesses'} left`;
 }
 
+// free hosting sleeps when idle, so the first request can be slow or fail
+async function loadDaily(attempts = 4) {
+  const slow = setTimeout(() => {
+    $('feedback').textContent = 'Waking the server, this can take a minute…';
+  }, 3000);
+  try {
+    for (let left = attempts; ; left--) {
+      try {
+        return await call('/api/daily');
+      } catch (err) {
+        if (left <= 1) throw new Error('Could not load today’s movies. Please reload.');
+        await new Promise((done) => setTimeout(done, 5000));
+      }
+    }
+  } finally {
+    clearTimeout(slow);
+  }
+}
+
 function stars(rating) {
   if (!rating) return '';
   return '★'.repeat(Math.floor(rating)) + (rating % 1 ? '½' : '');
