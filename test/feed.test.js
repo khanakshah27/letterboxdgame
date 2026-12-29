@@ -22,3 +22,13 @@ test('parseFeed skips spoilers, diary entries and tiny reviews', () => {
     item('letterboxd-review-4', 'good');
   assert.deepStrictEqual(parseFeed(xml), []);
 });
+
+test('parseFeed reads the like, watch date and rewatch flag', () => {
+  const extra = `<letterboxd:memberLike>Yes</letterboxd:memberLike>
+<letterboxd:watchedDate>2026-04-26</letterboxd:watchedDate>
+<letterboxd:rewatch>Yes</letterboxd:rewatch></item>`;
+  const [review] = parseFeed(item('letterboxd-review-5', long).replace('</item>', extra));
+  assert.strictEqual(review.liked, true);
+  assert.strictEqual(review.watched, '2026-04-26');
+  assert.strictEqual(review.rewatch, true);
+});
