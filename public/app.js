@@ -110,3 +110,14 @@ async function start(newMode) {
   }
   await next();
 }
+async function run(action) {
+  if (busy) return;
+  busy = true;
+  try {
+    await action();
+  } catch (err) {
+    $('feedback').textContent = err.message || 'Something went wrong.';
+  } finally {
+    busy = false;
+  }
+}
