@@ -22,5 +22,14 @@
       <blockquote id="review">Loading…</blockquote>
       <p id="hint" hidden></p>
     </article>
+    <form id="guess-form" autocomplete="off">
+      <input id="guess" type="text" placeholder="Which movie is this?" aria-label="Your guess" required>
+      <button class="primary" type="submit">Guess</button>
+    </form>
+    <div class="actions">
+      <button id="hint-btn" type="button">Show year (8 pts)</button>
+      <button id="giveup-btn" type="button">Give up (0 pts)</button>
+    </div>
+    <p id="feedback" role="status"></p>
 </body>
 </html>
