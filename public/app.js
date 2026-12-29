@@ -172,10 +172,13 @@ $('hint-btn').addEventListener('click', () => run(async () => {
   $('hint').hidden = false;
   $('hint-btn').disabled = true;
 }));
-$('giveup-btn').addEventListener('click', () => run(async () => {
+async function giveUp(message) {
   const { answer } = await call('/api/giveup', { id: current.id });
   finish(POINTS.gaveUp, answer);
-}));
+  if (message) $('feedback').textContent = message;
+}
+
+$('giveup-btn').addEventListener('click', () => run(() => giveUp()));
 $('share-btn').addEventListener('click', () => run(async () => {
   await navigator.clipboard.writeText(`Boxdletter ${day.date}\n${$('breakdown').textContent} ${$('total').textContent}`);
   $('feedback').textContent = 'Copied!';
