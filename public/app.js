@@ -26,6 +26,15 @@ let hinted = false;
 let busy = false;
 let day = null; // { date, rounds, scores }
 let endless = recall('unlimited', { score: 0, played: 0, seen: [] });
+function watchedLabel({ watched, rewatch }) {
+  if (!watched) return '';
+  // dates have no time, so format in UTC to avoid slipping a day
+  const date = new Date(watched).toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+  });
+  return `${rewatch ? 'Rewatched' : 'Watched'} on ${date}`;
+}
+
 function stars(rating) {
   if (!rating) return '';
   return '★'.repeat(Math.floor(rating)) + (rating % 1 ? '½' : '');
