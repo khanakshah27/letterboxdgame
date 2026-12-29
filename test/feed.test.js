@@ -32,3 +32,8 @@ test('parseFeed reads the like, watch date and rewatch flag', () => {
   assert.strictEqual(review.watched, '2026-04-26');
   assert.strictEqual(review.rewatch, true);
 });
+
+test('parseFeed reads the poster address', () => {
+  const [review] = parseFeed(item('letterboxd-review-6', `<img src="https://example.com/p.jpg"/> ${long}`));
+  assert.strictEqual(review.poster, 'https://example.com/p.jpg');
+});
