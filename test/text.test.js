@@ -7,3 +7,12 @@ test('htmlToText drops the poster and decodes entities', () => {
   assert.strictEqual(htmlToText(html), "it didn't work");
 });
 
+test('redact hides the title and its stem', () => {
+  const out = redact('Jumanji is back. jumanji: open world!', 'Jumanji: Open World');
+  assert.ok(!/jumanji/i.test(out));
+});
+
+test('redact leaves short words alone', () => {
+  assert.strictEqual(redact('I looked up at Up', 'Up'), 'I looked up at █████');
+});
+
