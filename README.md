@@ -39,3 +39,8 @@ Add a member's username to `reviewers.json` and restart the server.
 In Render choose **New > Blueprint** and pick this repository. `render.yaml`
 holds the settings. The daily set changes at midnight in the `TZ` time zone.
 Free services sleep when idle, so the first visit afterwards is slow.
+
+## Which reviews get picked
+
+Short, jokey reviews are preferred (see `lib/wit.js`). Longer ones only appear
+when there are not enough of those.
