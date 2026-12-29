@@ -86,6 +86,8 @@ nav {
 }
 .meta { display: flex; justify-content: space-between; font-size: 0.85rem; }
 #stars { color: var(--green); letter-spacing: 0.1em; }
+#like { color: var(--orange); }
+#watched { margin: 0.35rem 0 0; font-size: 0.8rem; }
 blockquote {
   margin: 1rem 0 0;
   color: var(--bright);
