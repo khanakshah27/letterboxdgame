@@ -86,7 +86,7 @@ function showQuestion(question) {
   $('guess').value = '';
   setPlaying(true);
   showStatus();
-  if (resumed && turn.hinted) run.later = () => $('hint-btn').click();
+  if (resumed && turn.hinted) run(showHint);
   $('guess').focus();
 }
 function finish(points, answer) {
