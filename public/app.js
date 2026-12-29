@@ -86,7 +86,10 @@ function showQuestion(question) {
   $('guess').value = '';
   setPlaying(true);
   showStatus();
-  if (resumed && turn.hinted) run(showHint);
+  if (resumed && turn.hinted) {
+    hinted = true; // set now so a quick guess still scores as hinted
+    showHint().catch((err) => { $('feedback').textContent = err.message; });
+  }
   $('guess').focus();
 }
 function finish(points, answer) {
