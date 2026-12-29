@@ -81,3 +81,15 @@ function finish(points, answer) {
   $('next-btn').textContent = mode === 'daily' && day.scores.length === day.rounds.length ? 'See results' : 'Next movie';
   $('next-btn').focus();
 }
+function showSummary() {
+  const total = day.scores.reduce((a, b) => a + b, 0);
+  const marks = { [POINTS.clean]: '🟩', [POINTS.hinted]: '🟧', [POINTS.gaveUp]: '⬛' };
+  document.querySelector('.card').hidden = true;
+  setPlaying(false);
+  $('result').hidden = true;
+  $('summary').hidden = false;
+  $('feedback').textContent = 'Come back tomorrow for a new set.';
+  $('total').textContent = `${total} / ${day.rounds.length * POINTS.clean}`;
+  $('breakdown').textContent = day.scores.map((s) => marks[s]).join('');
+  $('progress').textContent = day.date;
+}
