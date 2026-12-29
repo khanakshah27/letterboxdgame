@@ -137,3 +137,7 @@ $('hint-btn').addEventListener('click', () => run(async () => {
   $('hint').hidden = false;
   $('hint-btn').disabled = true;
 }));
+$('giveup-btn').addEventListener('click', () => run(async () => {
+  const { answer } = await call('/api/giveup', { id: current.id });
+  finish(POINTS.gaveUp, answer);
+}));
