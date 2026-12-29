@@ -27,7 +27,10 @@ const question = (round) => {
   const { id, text, author, rating, liked, watched, rewatch } = pool.get(round.id) ?? round;
   return { id, text, author, rating, liked, watched, rewatch };
 };
-const answer = ({ title, year, link, author }) => ({ title, year, link, author });
+const answer = (round) => {
+  const { title, year, link, author, poster } = pool.get(round.id) ?? round;
+  return { title, year, link, author, poster };
+};
 
 // daily rounds are saved to disk, so look there too
 const findReview = (id) => pool.get(id) ?? daily(pool.all()).rounds.find((r) => r.id === id);
