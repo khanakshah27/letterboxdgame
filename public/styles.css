@@ -68,3 +68,12 @@ nav {
   border-radius: 0;
 }
 .tab.active { color: var(--bright); border-bottom-color: var(--green); }
+.status {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+#score { color: var(--green); }
