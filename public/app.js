@@ -11,3 +11,12 @@ async function call(route, body) {
   if (!res.ok) throw new Error(data.error);
   return data;
 }
+const remember = (key, value) => localStorage.setItem(`reelclue:${key}`, JSON.stringify(value));
+
+function recall(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(`reelclue:${key}`)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
