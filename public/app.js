@@ -141,3 +141,7 @@ $('giveup-btn').addEventListener('click', () => run(async () => {
   const { answer } = await call('/api/giveup', { id: current.id });
   finish(POINTS.gaveUp, answer);
 }));
+$('share-btn').addEventListener('click', () => run(async () => {
+  await navigator.clipboard.writeText(`Reel Clue ${day.date}\n${$('breakdown').textContent} ${$('total').textContent}`);
+  $('feedback').textContent = 'Copied!';
+}));
