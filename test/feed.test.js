@@ -15,3 +15,10 @@ test('parseFeed keeps reviews and hides the title', () => {
   assert.ok(!review.text.includes('Heat'));
 });
 
+test('parseFeed skips spoilers, diary entries and tiny reviews', () => {
+  const xml =
+    item('letterboxd-review-2', `This review may contain spoilers. ${long}`) +
+    item('letterboxd-watch-3', long) +
+    item('letterboxd-review-4', 'good');
+  assert.deepStrictEqual(parseFeed(xml), []);
+});
