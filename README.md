@@ -31,3 +31,9 @@ Reviews belong to their authors. This project is not affiliated with Letterboxd.
 ## Adding reviewers
 
 Add a member's username to `reviewers.json` and restart the server.
+
+## Deploy on Render
+
+In Render choose **New > Blueprint** and pick this repository. `render.yaml`
+holds the settings. The daily set changes at midnight in the `TZ` time zone.
+Free services sleep when idle, so the first visit afterwards is slow.
