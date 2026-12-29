@@ -22,3 +22,9 @@ async function readBody(req) {
   return raw ? JSON.parse(raw) : {};
 }
 
+const question = ({ id, text, author, rating }) => ({ id, text, author, rating });
+const answer = ({ title, year, link, author }) => ({ title, year, link, author });
+
+// daily rounds are saved to disk, so look there too
+const findReview = (id) => pool.get(id) ?? daily(pool.all()).rounds.find((r) => r.id === id);
+
