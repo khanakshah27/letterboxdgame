@@ -62,6 +62,9 @@ function showQuestion(question) {
   $('review').textContent = question.text;
   $('author').textContent = `Review by ${question.author}`;
   $('stars').textContent = stars(question.rating);
+  $('like').hidden = !question.liked;
+  $('watched').textContent = watchedLabel(question);
+  $('watched').hidden = !question.watched;
   $('hint').hidden = true;
   $('hint-btn').disabled = false;
   $('feedback').textContent = '';
