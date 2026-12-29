@@ -108,6 +108,11 @@ function finish(points, answer) {
   setPlaying(false);
   $('answer').textContent = `${answer.title} (${answer.year})`;
   $('answer-link').href = answer.link;
+  const poster = $('poster');
+  poster.hidden = !answer.poster;
+  poster.alt = `Poster for ${answer.title}`;
+  poster.onerror = () => { poster.hidden = true; };
+  if (answer.poster) poster.src = answer.poster;
   $('feedback').textContent = points ? `Correct! +${points} points` : 'No points this time.';
   $('next-btn').textContent = mode === 'daily' && day.scores.length === day.rounds.length ? 'See results' : 'Next movie';
   $('next-btn').focus();
