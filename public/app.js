@@ -61,3 +61,23 @@ function showQuestion(question) {
   showStatus();
   $('guess').focus();
 }
+function finish(points, answer) {
+  if (mode === 'daily') {
+    day.scores.push(points);
+    remember(`daily:${day.date}`, day.scores);
+  } else {
+    endless.score += points;
+    endless.played += 1;
+    endless.seen = [...endless.seen, current.id].slice(-2000);
+    remember('unlimited', endless);
+  }
+  showStatus();
+  // the bar would otherwise already point at the next movie
+  if (mode === 'daily') $('progress').textContent = `Movie ${day.scores.length} of ${day.rounds.length}`;
+  setPlaying(false);
+  $('answer').textContent = `${answer.title} (${answer.year})`;
+  $('answer-link').href = answer.link;
+  $('feedback').textContent = points ? `Correct! +${points} points` : 'No points this time.';
+  $('next-btn').textContent = mode === 'daily' && day.scores.length === day.rounds.length ? 'See results' : 'Next movie';
+  $('next-btn').focus();
+}
