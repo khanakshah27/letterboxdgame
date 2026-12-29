@@ -16,3 +16,12 @@ test('redact leaves short words alone', () => {
   assert.strictEqual(redact('I looked up at Up', 'Up'), 'I looked up at █████');
 });
 
+test('isMatch forgives typos and articles', () => {
+  assert.ok(isMatch('grand budapest hotl', 'The Grand Budapest Hotel'));
+  assert.ok(isMatch('Rocky 2', 'Rocky II'));
+});
+
+test('isMatch rejects the wrong sequel', () => {
+  assert.ok(!isMatch('Toy Story 4', 'Toy Story 5'));
+  assert.ok(!isMatch('', 'Heat'));
+});
