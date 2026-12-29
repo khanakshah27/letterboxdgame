@@ -20,3 +20,9 @@ function recall(key, fallback) {
     return fallback;
   }
 }
+let mode = 'daily';
+let current = null;
+let hinted = false;
+let busy = false;
+let day = null; // { date, rounds, scores }
+let endless = recall('unlimited', { score: 0, played: 0, seen: [] });
