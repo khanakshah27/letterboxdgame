@@ -68,3 +68,14 @@ function serveFile(res, route) {
   });
 }
 
+const server = http.createServer(async (req, res) => {
+  try {
+    const route = new URL(req.url, 'http://localhost').pathname;
+    if (route.startsWith('/api/')) await api(req, res, route);
+    else serveFile(res, route);
+  } catch (err) {
+    console.error(err);
+    if (!res.headersSent) json(res, 400, { error: 'Bad request' });
+  }
+});
+
