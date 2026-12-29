@@ -30,3 +30,13 @@ function stars(rating) {
   if (!rating) return '';
   return '★'.repeat(Math.floor(rating)) + (rating % 1 ? '½' : '');
 }
+function showStatus() {
+  if (mode === 'daily') {
+    const done = day.scores.length;
+    $('progress').textContent = `Movie ${Math.min(done + 1, day.rounds.length)} of ${day.rounds.length}`;
+    $('score').textContent = `${day.scores.reduce((a, b) => a + b, 0)} pts`;
+  } else {
+    $('progress').textContent = `${endless.played} played`;
+    $('score').textContent = `${endless.score} pts`;
+  }
+}
