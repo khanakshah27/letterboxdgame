@@ -68,6 +68,7 @@ function setPlaying(playing) {
 }
 function showQuestion(question) {
   current = question;
+  $('poster').removeAttribute('src');
   const turn = mode === 'daily' ? recall(`turn:${day.date}`, null) : null;
   const resumed = turn?.id === question.id;
   wrong = resumed ? turn.wrong : 0;
