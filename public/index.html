@@ -31,6 +31,19 @@
   </nav>
   <main>
     <div id="solo">
+      <div id="genre-picker" hidden>
+        <label for="genre">Genre</label>
+        <select id="genre">
+          <option value="">All films</option>
+          <option value="romcom">Rom-com</option>
+          <option value="marvel">Marvel</option>
+          <option value="fantasy">Fantasy</option>
+          <option value="thriller">Thriller</option>
+          <option value="horror">Horror</option>
+          <option value="scifi">Sci-fi</option>
+          <option value="animation">Animation</option>
+        </select>
+      </div>
     <div class="status"><span id="progress"></span><span id="streak"></span><span id="score"></span></div>
     <article class="card">
       <div class="meta">
@@ -154,7 +167,7 @@
       <summary>How to play</summary>
       <p>Each card is a real Letterboxd review with the film's title hidden. Name the film in three guesses.</p>
       <p>🟩 10 points from the review alone · 🟧 8 with the year · 🟨 5 with the blurred poster · ⬛ 0 if you give up</p>
-      <p>Daily gives everyone the same five films. Unlimited keeps going. Your streak and stats stay in this browser.</p>
+      <p>Daily gives everyone the same five films. Unlimited keeps going, across all films or one genre. Your streak and stats stay in this browser.</p>
       <p>Rooms: create one, share the code, and add your own movies. Write a clue, or leave it empty to use a Letterboxd review. Each round lasts 90 seconds, and you sit out your own movie.</p>
     </details>
   </main>

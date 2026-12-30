@@ -27,6 +27,7 @@ let current = null;
 let hints = 0;
 let wrong = 0;
 let busy = false;
+let genre = recall('genre', '');
 let day = null; // { date, rounds, scores }
 let endless = recall('unlimited', { score: 0, played: 0, seen: [] });
 function watchedLabel({ watched, rewatch }) {
@@ -175,7 +176,8 @@ async function next() {
     if (day.scores.length >= day.rounds.length) return showSummary();
     return showQuestion(day.rounds[day.scores.length]);
   }
-  showQuestion(await call('/api/random', { seen: endless.seen }));
+  $('feedback').textContent = 'Finding a review…';
+  showQuestion(await call('/api/random', { seen: endless.seen, genre }));
 }
 async function start(newMode) {
   mode = newMode;
@@ -185,6 +187,7 @@ async function start(newMode) {
   $('tab-daily').classList.toggle('active', mode === 'daily');
   $('tab-unlimited').classList.toggle('active', mode === 'unlimited');
   closeSuggestions($('guess'));
+  $('genre-picker').hidden = mode !== 'unlimited';
   if (mode === 'daily') {
     const data = await loadDaily();
     day = { ...data, deadline: Date.now() + data.nextIn, scores: recall(`daily:${data.date}`, []) };
@@ -291,5 +294,15 @@ $('next-btn').addEventListener('click', () => run(next));
 $('tab-daily').addEventListener('click', () => run(() => start('daily')));
 $('tab-unlimited').addEventListener('click', () => run(() => start('unlimited')));
 setUpSuggestions($('guess'));
+$('genre').value = genre;
+$('genre').addEventListener('change', () => {
+  if (busy) { // still loading the last one
+    $('genre').value = genre;
+    return;
+  }
+  genre = $('genre').value;
+  remember('genre', genre);
+  run(next);
+});
 // an invite link opens the room instead
 if (!new URLSearchParams(location.search).has('room')) run(() => start('daily'));

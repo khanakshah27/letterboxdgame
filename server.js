@@ -6,6 +6,9 @@ const { daily } = require('./lib/daily');
 const { isMatch } = require('./lib/text');
 const { createRooms, RoomError } = require('./lib/rooms');
 const { findFilmReview } = require('./lib/film');
+const { createGenres } = require('./lib/genres');
+
+const genres = createGenres({ lists: require('./genres.json'), pool });
 
 const rooms = createRooms({ pool });
 
@@ -37,7 +40,8 @@ const answer = (round) => {
 };
 
 // daily rounds are saved to disk, so look there too
-const findReview = (id) => pool.get(id) ?? daily(pool.all()).rounds.find((r) => r.id === id);
+const findReview = (id) => pool.get(id) ?? genres.get(id)
+  ?? daily(pool.all()).rounds.find((r) => r.id === id);
 
 async function api(req, res, route) {
   await ready;
@@ -50,7 +54,7 @@ async function api(req, res, route) {
   }
   // newly released films may be missing from films.json
   if (req.method === 'GET' && route === '/api/titles') {
-    return json(res, 200, [...new Set(pool.all().map((r) => r.title))].sort());
+    return json(res, 200, [...new Set([...pool.all().map((r) => r.title), ...genres.titles()])].sort());
   }
   if (req.method !== 'POST') return json(res, 404, { error: 'Not found' });
 
@@ -76,7 +80,8 @@ async function api(req, res, route) {
     }
   }
   if (route === '/api/random') {
-    const review = pool.random(Array.isArray(body.seen) ? body.seen : []);
+    const seen = Array.isArray(body.seen) ? body.seen : [];
+    const review = genres.has(body.genre) ? await genres.random(body.genre, seen) : pool.random(seen);
     if (!review) return json(res, 503, { error: 'Still loading reviews, try again shortly.' });
     return json(res, 200, question(review));
   }

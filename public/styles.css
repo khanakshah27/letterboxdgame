@@ -163,3 +163,5 @@ textarea { resize: vertical; }
 #room-host-controls { display: flex; flex-direction: column; gap: 0.5rem; }
 #room-host-controls input { flex: none; }
 #room-next { margin-top: 0.75rem; }
+#genre-picker { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 1rem; }
+#genre { width: auto; flex: none; padding: 0.4rem 0.6rem; border-radius: 4px; font: inherit; }
