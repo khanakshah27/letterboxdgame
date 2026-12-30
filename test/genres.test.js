@@ -26,6 +26,6 @@ test('a failed lookup gives nothing rather than crashing', async () => {
 
 test('every genre on the page has a film list', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
-  const options = [...html.matchAll(/<option value="(\w+)">/g)].map((m) => m[1]);
+  const options = [...html.matchAll(/data-genre="(\w+)"/g)].map((m) => m[1]);
   assert.deepStrictEqual(options, Object.keys(lists));
 });

@@ -27,7 +27,7 @@ let current = null;
 let hints = 0;
 let wrong = 0;
 let busy = false;
-let genre = recall('genre', '');
+let genre = '';
 let day = null; // { date, rounds, scores }
 let endless = recall('unlimited', { score: 0, played: 0, seen: [] });
 function watchedLabel({ watched, rewatch }) {
@@ -171,6 +171,26 @@ function showSummary() {
   $('breakdown').textContent = day.scores.map((s) => marks[s]).join('');
   $('progress').textContent = day.date;
 }
+function showPicker(picking) {
+  $('genre-picker').hidden = !picking;
+  $('play').hidden = picking;
+  $('genre-status').textContent = '';
+}
+async function pickGenre(tile) {
+  genre = tile.dataset.genre;
+  $('genre-status').textContent = 'Finding a review…';
+  let question;
+  try {
+    question = await call('/api/random', { seen: endless.seen, genre });
+  } catch (err) {
+    $('genre-status').textContent = err.message || 'Something went wrong.';
+    return;
+  }
+  showPicker(false); // before the question, so the guess box can take focus
+  $('genre-bar').hidden = false;
+  $('genre-name').textContent = tile.textContent.trim();
+  showQuestion(question);
+}
 async function next() {
   if (mode === 'daily') {
     if (day.scores.length >= day.rounds.length) return showSummary();
@@ -187,7 +207,9 @@ async function start(newMode) {
   $('tab-daily').classList.toggle('active', mode === 'daily');
   $('tab-unlimited').classList.toggle('active', mode === 'unlimited');
   closeSuggestions($('guess'));
-  $('genre-picker').hidden = mode !== 'unlimited';
+  $('genre-bar').hidden = true;
+  showPicker(mode === 'unlimited');
+  if (mode === 'unlimited') return; // play starts once a genre is picked
   if (mode === 'daily') {
     const data = await loadDaily();
     day = { ...data, deadline: Date.now() + data.nextIn, scores: recall(`daily:${data.date}`, []) };
@@ -294,15 +316,9 @@ $('next-btn').addEventListener('click', () => run(next));
 $('tab-daily').addEventListener('click', () => run(() => start('daily')));
 $('tab-unlimited').addEventListener('click', () => run(() => start('unlimited')));
 setUpSuggestions($('guess'));
-$('genre').value = genre;
-$('genre').addEventListener('change', () => {
-  if (busy) { // still loading the last one
-    $('genre').value = genre;
-    return;
-  }
-  genre = $('genre').value;
-  remember('genre', genre);
-  run(next);
-});
+for (const tile of document.querySelectorAll('.genre')) {
+  tile.addEventListener('click', () => run(() => pickGenre(tile)));
+}
+$('genre-back').addEventListener('click', () => run(() => start('unlimited')));
 // an invite link opens the room instead
 if (!new URLSearchParams(location.search).has('room')) run(() => start('daily'));
