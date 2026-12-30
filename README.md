@@ -28,7 +28,8 @@ You get three guesses per film. A third wrong one gives up for you.
 
 Unlimited can be limited to one genre. The films for each are listed in
 `genres.json`, and their reviews are read from each film's Letterboxd page when
-first needed. They never appear in Daily.
+first needed. They never appear in Daily. The TV genre only holds series that
+Letterboxd lists, mostly miniseries.
 
 ## Rooms
 

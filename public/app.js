@@ -100,6 +100,8 @@ function setPlaying(playing) {
   document.querySelector('.actions').hidden = !playing;
   $('result').hidden = playing;
 }
+// what is being guessed
+const noun = () => (mode === 'unlimited' && genre === 'tv' ? 'show' : 'movie');
 function showQuestion(question) {
   current = question;
   $('poster').removeAttribute('src');
@@ -122,6 +124,7 @@ function showQuestion(question) {
   closeSuggestions($('guess'));
   $('feedback').textContent = guessesLeft();
   $('guess').value = '';
+  $('guess').placeholder = `Which ${noun()} is this?`;
   setPlaying(true);
   showStatus();
   const used = resumed ? Number(turn.hinted) : 0;
@@ -153,7 +156,7 @@ function finish(points, answer) {
   poster.onerror = () => { poster.hidden = true; };
   if (answer.poster) poster.src = answer.poster;
   $('feedback').textContent = points ? `Correct! +${points} points` : 'No points this time.';
-  $('next-btn').textContent = mode === 'daily' && day.scores.length === day.rounds.length ? 'See results' : 'Next movie';
+  $('next-btn').textContent = mode === 'daily' && day.scores.length === day.rounds.length ? 'See results' : `Next ${noun()}`;
   $('next-btn').focus();
 }
 function showSummary() {
