@@ -169,14 +169,44 @@ textarea { resize: vertical; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.4rem;
-  padding: 1rem 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  transition: transform 0.15s;
+  gap: 0.75rem;
+  padding: 1.25rem 0.5rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 68%), #10141f;
+  font-family: Georgia, serif;
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
-.genre svg { width: 64px; height: 64px; }
-.genre:hover:not(:disabled) { transform: translateY(-4px) rotate(-1.5deg); border-color: var(--green); }
+.genre svg {
+  width: 68px;
+  height: 68px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.genre svg .tint { fill: color-mix(in srgb, var(--accent) 16%, transparent); }
+.genre svg .solid { fill: var(--accent); stroke: none; }
+.genre:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.genre[data-genre=""] { --accent: #e9c46a; }
+.genre[data-genre="romcom"] { --accent: #f28ba8; }
+.genre[data-genre="marvel"] { --accent: #ff6b5e; }
+.genre[data-genre="fantasy"] { --accent: #b39ddb; }
+.genre[data-genre="thriller"] { --accent: #64c8c0; }
+.genre[data-genre="horror"] { --accent: #a7c4a0; }
+.genre[data-genre="scifi"] { --accent: #7fb4ff; }
+.genre[data-genre="animation"] { --accent: #f4a261; }
+.genre[data-genre="disney"] { --accent: #8ecdf7; }
+.genre[data-genre="pixar"] { --accent: #ffd166; }
+.genre[data-genre="bollywood"] { --accent: #ff9f5a; }
+.genre[data-genre="tv"] { --accent: #80d8a0; }
 #genre-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; color: var(--bright); }
 @media (max-width: 520px) { .genres { grid-template-columns: repeat(2, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .genre { transition: none; } }
