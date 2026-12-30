@@ -5,6 +5,7 @@ const pool = require('./lib/pool');
 const { daily } = require('./lib/daily');
 const { isMatch } = require('./lib/text');
 const { createRooms, RoomError } = require('./lib/rooms');
+const { findFilmReview } = require('./lib/film');
 
 const rooms = createRooms({ pool });
 
@@ -59,7 +60,16 @@ async function api(req, res, route) {
     try {
       if (action === 'create') return json(res, 200, rooms.create(body));
       if (action === 'join') return json(res, 200, rooms.join(body));
-      return json(res, 200, rooms.act(action, body));
+      let found;
+      if (action === 'add' && !String(body.clue ?? '').trim()) {
+        rooms.act('state', body); // only players in a room may trigger a fetch
+        const title = String(body.title ?? '').trim().slice(0, 100);
+        found = await findFilmReview(title, Number(body.year) || null, pool).catch((err) => {
+          console.warn(`Review lookup failed: ${err.message}`);
+          throw new RoomError('Could not reach Letterboxd. Write your own clue instead.', 502);
+        });
+      }
+      return json(res, 200, rooms.act(action, body, found));
     } catch (err) {
       if (err instanceof RoomError) return json(res, err.status, { error: err.message });
       throw err;

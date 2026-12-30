@@ -27,7 +27,8 @@ You get three guesses per film. A third wrong one gives up for you.
 ## Rooms
 
 A host creates a room and shares its 5-character code or invite link. Any number
-of players can join and add as many movies as they like with their own clues. You
+of players can join and add as many movies as they like. Write a clue, or leave it
+empty and a review is taken from the pool or the film's Letterboxd page. You
 sit out the round for your own movie. Rooms are kept in memory, so restarting the
 server ends them, and the app must run as a single instance.
 

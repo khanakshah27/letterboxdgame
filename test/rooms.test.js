@@ -42,6 +42,17 @@ test('three wrong guesses finish a turn and the hint costs points', () => {
   assert.strictEqual(state.round.total, 1, 'the same film is not repeated');
 });
 
+test('an empty clue uses the review that was found', () => {
+  const { host, guest, act, rooms } = setup();
+  assert.throws(() => act(guest, 'add', { title: 'Jaws', clue: '' }), /No Letterboxd review/);
+  const found = { title: 'Jaws', year: 1975, text: 'Jaws rules', author: 'Karsten', link: 'l', poster: 'p' };
+  rooms.act('add', { ...guest, title: 'jaws', clue: '' }, found);
+  const { state } = act(host, 'start', { randomCount: 0 });
+  assert.strictEqual(state.round.author, 'Karsten');
+  assert.strictEqual(state.round.custom, false);
+  assert.ok(!state.round.text.includes('Jaws'));
+});
+
 test('players and movies are not capped', () => {
   const { rooms, host, act } = setup();
   for (let i = 0; i < 40; i++) rooms.join({ code: host.code, name: `p${i}` });

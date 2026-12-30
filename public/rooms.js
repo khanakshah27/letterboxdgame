@@ -193,11 +193,16 @@
   onSubmit('room-join-form', () => enter('join'));
   $('room-create').addEventListener('click', () => enter('create'));
   onSubmit('room-add-form', async () => {
+    const button = $('room-add-form').querySelector('button');
+    if (button.disabled) return;
+    button.disabled = true; // a lookup can take a few seconds
+    say($('room-clue').value.trim() ? '' : 'Finding a review…');
     const added = await act('add', {
       title: $('room-movie').value,
       year: $('room-movie-year').value,
       clue: $('room-clue').value,
     });
+    button.disabled = false;
     if (!added) return;
     $('room-add-form').reset();
     say('Movie added.');

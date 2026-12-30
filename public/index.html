@@ -100,8 +100,9 @@
               <input id="room-movie" type="text" maxlength="100" placeholder="Movie title" aria-label="Movie title" role="combobox" aria-expanded="false" aria-controls="room-movie-list" aria-autocomplete="list" required>
               <ul id="room-movie-list" class="suggestions" role="listbox" hidden></ul>
             </div>
-            <input id="room-movie-year" type="number" min="1880" max="2100" placeholder="Year (optional, used as the hint)" aria-label="Release year">
-            <textarea id="room-clue" maxlength="400" rows="3" placeholder="Write a review or clue without giving it away" aria-label="Clue" required></textarea>
+            <input id="room-movie-year" type="number" min="1880" max="2100" placeholder="Year (optional, helps find the right film)" aria-label="Release year">
+            <textarea id="room-clue" maxlength="400" rows="3" placeholder="Review or clue (optional)" aria-label="Review or clue (optional)"></textarea>
+            <small>Leave it empty and we’ll use a Letterboxd review.</small>
             <button type="submit">Add movie</button>
           </form>
           <p id="room-count"></p>
@@ -154,7 +155,7 @@
       <p>Each card is a real Letterboxd review with the film's title hidden. Name the film in three guesses.</p>
       <p>🟩 10 points from the review alone · 🟧 8 with the year · 🟨 5 with the blurred poster · ⬛ 0 if you give up</p>
       <p>Daily gives everyone the same five films. Unlimited keeps going. Your streak and stats stay in this browser.</p>
-      <p>Rooms: create one, share the code, and add your own movies with your own clues. Each round lasts 90 seconds, and you sit out your own movie.</p>
+      <p>Rooms: create one, share the code, and add your own movies. Write a clue, or leave it empty to use a Letterboxd review. Each round lasts 90 seconds, and you sit out your own movie.</p>
     </details>
   </main>
   <footer>Reviews belong to their authors. Not affiliated with Letterboxd.</footer>
