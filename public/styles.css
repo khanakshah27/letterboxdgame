@@ -164,49 +164,41 @@ textarea { resize: vertical; }
 #room-host-controls input { flex: none; }
 #room-next { margin-top: 0.75rem; }
 #genre-picker h2 { font-size: 1.2rem; }
-.genres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+.genres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem 1rem; }
 .genre {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1.25rem 0.5rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
-  border-radius: 14px;
-  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 68%), #10141f;
-  font-family: Georgia, serif;
-  font-weight: normal;
-  letter-spacing: 0.06em;
-  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  text-align: left;
 }
-.genre svg {
-  width: 68px;
-  height: 68px;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.genre:hover:not(:disabled) { filter: none; }
+/* four posters overlapping, the first one in front */
+.posters {
+  display: flex;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  transition: border-color 0.15s;
 }
-.genre svg .tint { fill: color-mix(in srgb, var(--accent) 16%, transparent); }
-.genre svg .solid { fill: var(--accent); stroke: none; }
-.genre:hover:not(:disabled) {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-  box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 18%, transparent);
+.posters img {
+  position: relative;
+  flex: none;
+  width: 40%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  box-shadow: 3px 0 8px rgb(0 0 0 / 0.6);
 }
-.genre[data-genre=""] { --accent: #e9c46a; }
-.genre[data-genre="romcom"] { --accent: #f28ba8; }
-.genre[data-genre="marvel"] { --accent: #ff6b5e; }
-.genre[data-genre="fantasy"] { --accent: #b39ddb; }
-.genre[data-genre="thriller"] { --accent: #64c8c0; }
-.genre[data-genre="horror"] { --accent: #a7c4a0; }
-.genre[data-genre="scifi"] { --accent: #7fb4ff; }
-.genre[data-genre="animation"] { --accent: #f4a261; }
-.genre[data-genre="disney"] { --accent: #8ecdf7; }
-.genre[data-genre="pixar"] { --accent: #ffd166; }
-.genre[data-genre="bollywood"] { --accent: #ff9f5a; }
-.genre[data-genre="tv"] { --accent: #80d8a0; }
+.posters img + img { margin-left: -20%; }
+.posters img:nth-child(1) { z-index: 4; }
+.posters img:nth-child(2) { z-index: 3; }
+.posters img:nth-child(3) { z-index: 2; }
+.genre:hover .posters, .genre:focus-visible .posters { border-color: var(--green); }
+.genre strong { font-size: 0.95rem; }
+.genre small { color: var(--text); font-weight: normal; font-size: 0.75rem; }
 #genre-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; color: var(--bright); }
 @media (max-width: 520px) { .genres { grid-template-columns: repeat(2, 1fr); } }
-@media (prefers-reduced-motion: reduce) { .genre { transition: none; } }

@@ -191,7 +191,7 @@ async function pickGenre(tile) {
   }
   showPicker(false); // before the question, so the guess box can take focus
   $('genre-bar').hidden = false;
-  $('genre-name').textContent = tile.textContent.trim();
+  $('genre-name').textContent = tile.querySelector('strong').textContent;
   showQuestion(question);
 }
 async function next() {
